@@ -1,0 +1,36 @@
+appId: com.limbu.browser
+productName: Limbu Browser
+copyright: Copyright © 2026
+
+directories:
+  buildResources: resources
+  output: dist
+
+# Files to include in the package (everything except dev-only files)
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!DEEP_DIVE.md'
+  - '!{.eslintignore,.eslintrc.cjs,.prettierrc.yaml}'
+  - '!{.env,.env.*,.npmrc}'
+
+win:
+  target:
+    - target: nsis      # standard Windows installer (.exe)
+      arch:
+        - x64
+  executableName: limbu-browser
+
+nsis:
+  oneClick: false                       # shows installation wizard, not silent
+  allowToChangeInstallationDirectory: true
+  artifactName: Limbu-Browser-Setup-${version}.exe
+  shortcutName: Limbu Browser
+  uninstallDisplayName: Limbu Browser
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+
+publish:
+  provider: github
+  releaseType: release
